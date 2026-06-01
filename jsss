@@ -1,0 +1,98 @@
+//задача 1
+function checkElem(num) {
+    if (num % 7 === 0) {
+        console.log(true);
+    } else {
+        console.log(false);
+    }
+}
+checkElem(13); // false, потому что 13 на 7 не делится
+checkElem(14); // true, потому что 14 делится на 7 без остатка
+
+
+//задача 2
+
+function changeElem(array, n) {
+    let newArray = []; 
+    
+    for (let i = 0; i < array.length; i++) {
+        let newElement = array[i] * n;
+        newArray.push(newElement);
+    }
+    
+    return newArray;
+}
+
+let array = [1, 2, 3, 4];
+let result = changeElem(array, 3);
+console.log('Задача 2 результат:', result);
+console.log('Исходный массив:', array);
+
+
+//задача 3
+
+function sumElems(array) {
+    let sum = 0; 
+    
+    for (let i = 0; i < array.length; i++) {
+        let item = array[i];
+        
+        let number = Number(item);
+        
+        if (!isNaN(number)) {
+            sum = sum + number;
+        }
+    }
+    
+    return sum;
+}
+
+let array3 = ['10', 'Строка', '5g', '15', '05'];
+let result3 = sumElems(array3);
+console.log('Задача 3 результат:', result3);
+
+
+//задача 4
+
+function reverseIndex(array) {
+    let newArray = [];
+    
+    for (let i = array.length - 1; i >= 0; i--) {
+        newArray.push(array[i]);
+    }
+    
+    console.log(newArray);
+}
+
+let array4 = [1, 2, 3, 4, 5];
+console.log('Задача 4 результат:');
+reverseIndex(array4);
+
+
+//задача 5
+
+function checkElem(array, callback) {
+    for (let i = 0; i < array.length; i++) {
+        let currentElement = array[i];
+
+        if (callback(currentElement) === true) {
+            return true;
+        }
+    }
+    
+    return false;
+}
+
+let array5 = [1, 2, 3, 4];
+
+//пример 1
+let result5a = checkElem(array5, (elem) => elem == 3);
+console.log('Задача 5 (поиск 3):', result5a);
+
+//пример 2
+let result5b = checkElem(array5, (elem) => elem > 10);
+console.log('Задача 5 (поиск > 10):', result5b);
+
+//пример 3
+let result5c = checkElem(array5, (elem) => elem % 2 === 0);
+console.log('Задача 5 (четные):', result5c);
